@@ -1,0 +1,13 @@
+workflows:
+  ios:
+    name: Sallamall IPA
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - unzip -o sallamall-pro.zip
+      - xcodegen generate
+      - xcodebuild -project Sallamall.xcodeproj -target Sallamall -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - mkdir Payload && cp -r build/Release-iphoneos/Sallamall.app Payload/ && zip -r Sallamall.ipa Payload
+    artifacts:
+      - Sallamall.ipa
