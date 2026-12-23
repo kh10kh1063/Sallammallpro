@@ -6,6 +6,7 @@ workflows:
       xcode: latest
     scripts:
       - unzip -o sallamall-pro.zip
+      - brew install xcodegen
       - xcodegen generate
       - xcodebuild -project Sallamall.xcodeproj -target Sallamall -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
       - mkdir Payload && cp -r build/Release-iphoneos/Sallamall.app Payload/ && zip -r Sallamall.ipa Payload
